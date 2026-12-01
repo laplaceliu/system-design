@@ -106,15 +106,62 @@ Key architectural takeaways:
 
 <Dialogue speaker="interviewer" time="08:30">
 
-Good catch factoring in gzip compression for HTML storage and sizing the 10B URL seen-set. Walk me through the high-level crawl pipeline.
+Good catch factoring in gzip compression for HTML storage and sizing the 10B URL seen-set. Before drawing the pipeline, walk me through the core interfaces and metadata schema you'd maintain for each crawled URL and host.
 
 </Dialogue>
 
 ---
 
-## Phase 3: High-Level Architecture & Data Flow (10–20 min)
+## Phase 3: Core Interfaces & Data Model (10–15 min)
 
 <Dialogue speaker="candidate" time="09:15">
+
+Unlike user-facing apps, a web crawler is driven by internal pipeline interfaces and three compact metadata stores:
+
+1. **Seed & Control API** (for internal search/ops teams):
+   `POST /api/v1/seeds` to inject high-priority seed URLs or domains, and `POST /api/v1/blocklist` to immediately halt crawling on a trap or opt-out domain.
+2. **Downstream Output Contract**:
+   Whenever a page is newly fetched or changed, the crawler writes compressed HTML to Object Storage (`s3://crawl-archive/{date}/{shard}/{url_hash}.html.zst`) and publishes a lightweight metadata event to Kafka (`crawled_pages`) for Search Indexers.
+
+### Core Metadata Schema
+
+```sql
+-- 1. URL Metadata Store (Hostname-sharded RocksDB / Wide-Column Store)
+Table: url_metadata
+-------------------------------------------------------------------
+url_hash          BINARY(16)    PRIMARY KEY  -- 128-bit hash of canonical URL
+canonical_url     VARCHAR(2048) NOT NULL
+hostname          VARCHAR(255)  NOT NULL
+last_crawled_at   TIMESTAMP
+next_crawl_at     TIMESTAMP
+etag              VARCHAR(128)  NULL         -- Enables HTTP 304 Not Modified
+content_simhash   BIGINT        NULL         -- 64-bit LSH fingerprint
+s3_snapshot_key   VARCHAR(255)
+change_interval_s INT                        -- Adaptive recrawl cadence
+
+-- 2. Per-Host Politeness & robots.txt Cache (Local Shard Memory + RocksDB)
+Table: host_policies
+-------------------------------------------------------------------
+hostname          VARCHAR(255)  PRIMARY KEY
+robots_rules      TEXT          -- Parsed Allow / Disallow paths
+crawl_delay_ms    INT           -- From Crawl-delay directive or adaptive latency
+last_fetched_at   TIMESTAMP
+robots_expires_at TIMESTAMP     -- Refresh every 24h
+```
+
+</Dialogue>
+
+<Dialogue speaker="interviewer" time="12:30">
+
+Storing `etag`, `content_simhash`, and `change_interval_s` right alongside `url_metadata` sets up freshness and dedup super cleanly. Go ahead and draw the high-level pipeline.
+
+</Dialogue>
+
+---
+
+## Phase 4: High-Level Architecture (15–22 min)
+
+<Dialogue speaker="candidate" time="13:15">
 
 Let me draw **Whiteboard v1** showing the full lifecycle of a URL from seed ingestion through fetching, parsing, deduplicating, and re-enqueueing.
 
@@ -145,7 +192,7 @@ flowchart TB
 
 </Whiteboard>
 
-<Dialogue speaker="candidate" time="13:00">
+<Dialogue speaker="candidate" time="16:30">
 
 Let's trace one URL step by step:
 1. **Seed URLs** (chosen across diverse domains and topics) enter the **URL Frontier**, which decides *which* URL to crawl next and *when* it's polite to hit that domain.
@@ -158,7 +205,7 @@ Does this baseline pipeline make sense before we unpack the **URL Frontier inter
 
 </Dialogue>
 
-<Dialogue speaker="interviewer" time="15:45">
+<Dialogue speaker="interviewer" time="19:15">
 
 Very clean pipeline. Now let's zoom into the three hardest components of any production crawler:
 1. Open up the **URL Frontier** black box—how do you simultaneously crawl **high-priority pages first** (like NYTimes) AND stay **strictly polite** (max 1 req/sec per domain)?
@@ -169,11 +216,11 @@ Very clean pipeline. Now let's zoom into the three hardest components of any pro
 
 ---
 
-## Phase 4 & 5: Deep Dives & Bottlenecks (16–40 min)
+## Phase 5: Deep Dives & Bottlenecks (22–40 min)
 
 ### Deep Dive 1: Inside the URL Frontier (Mercator Architecture: Priority + Politeness)
 
-<Dialogue speaker="candidate" time="16:45">
+<Dialogue speaker="candidate" time="20:15">
 
 If you use a single FIFO queue, all links extracted from `wikipedia.org` land right next to each other—so 50 fetcher threads hammer Wikipedia simultaneously and get our crawler IP banned!
 

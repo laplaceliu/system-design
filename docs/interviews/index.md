@@ -1,43 +1,43 @@
-# Mock Interview Curriculum & Topic Map
+# Mock Interview Curriculum & Topic Explorer
 
-This roadmap covers **15 realistic English system design mock interviews** organized in three tiers, systematically exercising all core distributed systems and architecture domains.
+All **15 realistic English system design mock interviews** are live across three progressive tiers—each featuring a full 45-minute 1-on-1 dialogue, iterative Mermaid whiteboards (`v1 → v3`), collapsible Coach's Notes, Self-Practice Mode, and a structured post-interview **Summary**.
 
-## Tier 1: Fundamentals
+## Interactive Topic Explorer
 
-| # | Mock Interview | Difficulty | Core Knowledge Areas | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| 01 | **[Design a URL Shortener (TinyURL)](/interviews/01-url-shortener)** | Easy–Medium | Base62 & Distributed IDs, Read-Heavy Caching, 301 vs. 302, DB Sharding, Cache Penetration | **Live** |
-| 02 | Design a Distributed Rate Limiter | Medium | Token Bucket, Sliding Window, Redis + Lua Atomicity, Fail-Open vs. Fail-Closed | Planned |
-| 03 | Design a Distributed Key-Value Store | Hard | Consistent Hashing, Quorum (N/W/R), Vector Clocks, LSM-Tree, Gossip | Planned |
-| 04 | Design Cloud File Storage (Dropbox) | Medium | Chunked Uploads, Content Hashing & Deduplication, Object Storage, Sync Conflicts | Planned |
-| 05 | Design a Notification System | Medium | Async Decoupling, Priority Queues, Idempotency, Exponential Backoff & DLQ | Planned |
+Filter by **Tier**, **Difficulty**, **Knowledge Domain**, or **Keyword** to target specific concepts before your interview:
 
-## Tier 2: High-Scale Social, Real-Time & Search
+<TopicFilter />
 
-| # | Mock Interview | Difficulty | Core Knowledge Areas | Status |
-| :--- | :--- | :--- | :--- | :--- |
-| 06 | Design a News Feed (Twitter / X) | Medium–Hard | Fan-out on Write vs. Read, Hybrid Fan-out, Celebrity Hotspots, Cursor Pagination | Planned |
-| 07 | Design a Real-Time Chat System (WhatsApp) | Hard | WebSocket Gateways, Presence Heartbeats, Message Ordering, At-Least-Once + Dedup | Planned |
-| 08 | Design Search Autocomplete (Typeahead) | Medium | Trie Optimization, Top-K Precomputation, Sampling, Multi-Tier Caching | Planned |
-| 09 | Design a Web Crawler | Medium–Hard | URL Frontier, Politeness, Bloom Filter & SimHash Dedup, Distributed Fault Tolerance | Planned |
-| 10 | Design a Video Streaming Platform (YouTube) | Medium–Hard | Transcoding DAG, Adaptive Bitrate (HLS/DASH), CDN Edge Caching, Tiered Storage | Planned |
+---
 
-## Tier 3: Consistency, Geo, Data-Intensive & Infra
+## Full Curriculum Matrix
+
+### Tier 1: Fundamentals
 
 | # | Mock Interview | Difficulty | Core Knowledge Areas | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| 11 | Design a Ticket Booking System (Ticketmaster) | Hard | Preventing Overselling, Optimistic/Pessimistic Locks, TTL Holds, Virtual Waiting Room | Planned |
-| 12 | Design a Payment System (Stripe) | Hard | Idempotency Keys, Double-Entry Ledger, Outbox + Saga, Reconciliation | Planned |
-| 13 | Design a Ride-Sharing Service (Uber) | Hard | Geohash / QuadTree / H3, High-Frequency Location Ingestion, Dispatch Matching | Planned |
-| 14 | Design a Distributed Task Scheduler | Hard | Delayed Execution, Leases & Heartbeats, Fencing Tokens, Worker Failover | Planned |
-| 15 | Design a Real-Time Ad Click Aggregator | Hard | Kafka + Flink Streaming, Event Time & Watermarks, Windowing, Lambda vs. Kappa | Planned |
+| 01 | **[Design a URL Shortener (TinyURL)](/interviews/01-url-shortener)** | Easy–Medium | Base62 & Range IDs, Read-Heavy Caching, 301 vs. 302, DB Sharding, Cache Penetration | **Live** |
+| 02 | **[Design a Distributed Rate Limiter](/interviews/02-rate-limiter)** | Medium | Token Bucket, Sliding Window, Redis + Lua Atomicity, Fail-Open vs. Fail-Closed | **Live** |
+| 03 | **[Design a Distributed Key-Value Store](/interviews/03-key-value-store)** | Hard | Consistent Hashing & VNodes, Quorum (N/W/R), Vector Clocks, Merkle Trees, LSM-Tree | **Live** |
+| 04 | **[Design Cloud File Storage (Dropbox)](/interviews/04-cloud-file-storage)** | Medium | FastCDC Chunking, S3 Pre-Signed URLs, Deduplication, Sync Cursor, OCC Conflicts | **Live** |
+| 05 | **[Design a Notification System](/interviews/05-notification-system)** | Medium | Priority Bulkheads, Idempotency, Exponential Backoff & DLQ, Frequency Capping, Failover | **Live** |
 
-## Knowledge Domains Covered
+### Tier 2: High-Scale Social, Real-Time & Search
 
-- **Networking & Edge**: DNS, CDN, L4/L7 Load Balancing, API Gateway, HTTP/2, gRPC, WebSockets
-- **Storage & Databases**: RDBMS vs. NoSQL, B+Tree vs. LSM-Tree, Sharding, Replication, Object Storage
-- **Caching & Read Scaling**: Cache-Aside, Write-Through, Hot Keys, Bloom Filters, Cache Anomalies
-- **Distributed Systems Core**: CAP/PACELC, Consistent Hashing, Quorum, Snowflake IDs, Idempotency, Leases
-- **Async & Streaming**: Queues, Pub/Sub, Backpressure, DLQ, Outbox, Saga, Stream Windowing
-- **Search & Geospatial**: Inverted Indexes, Tries, Geohash, QuadTree, H3
-- **Reliability & Ops**: Rate Limiting, Circuit Breakers, Multi-Region Failover, Observability
+| # | Mock Interview | Difficulty | Core Knowledge Areas | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| 06 | **[Design a News Feed (Twitter / X)](/interviews/06-news-feed)** | Medium–Hard | Hybrid Fan-Out, Celebrity Hotspots, ID-Only Redis Timelines, Cursor Pagination, ML Ranking | **Live** |
+| 07 | **[Design a Real-Time Chat System (WhatsApp)](/interviews/07-chat-system)** | Hard | WebSocket Gateways, Per-Channel `seq_id`, ScyllaDB Time Buckets, Batched Group Fan-Out, Presence | **Live** |
+| 08 | **[Design Search Autocomplete (Typeahead)](/interviews/08-search-autocomplete)** | Medium | Precomputed Top-K Radix Trie, Flat `mmap` Snapshots, Prefix Sharding, CDN, Trending Overlay | **Live** |
+| 09 | **[Design a Web Crawler](/interviews/09-web-crawler)** | Medium–Hard | Mercator Frontier, Hostname Sharding, Bloom Filter & SimHash (LSH), Local DNS, Trap Defense | **Live** |
+| 10 | **[Design a Video Streaming Platform (YouTube)](/interviews/10-video-streaming)** | Medium–Hard | Parallel GOP DAG Transcoding, HLS/DASH ABR, CDN Origin Shield, Tiered Storage, AV1 Economics | **Live** |
+
+### Tier 3: Consistency, Geo, Data-Intensive & Infra
+
+| # | Mock Interview | Difficulty | Core Knowledge Areas | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| 11 | **[Design a Ticket Booking System (Ticketmaster)](/interviews/11-ticket-booking)** | Hard | Zero Overselling, TTL Seat Holds, `SKIP LOCKED`, Edge Virtual Waiting Room, Refund Saga | **Live** |
+| 12 | **[Design a Payment System (Stripe)](/interviews/12-payment-system)** | Hard | Dual-Boundary Idempotency, Double-Entry Ledger, Transactional Outbox, PSP Recovery, Reconciliation | **Live** |
+| 13 | **[Design a Ride-Sharing Service (Uber)](/interviews/13-ride-sharing)** | Hard | Uber H3 Index, 500K GPS Ingestion, Road-Graph ETA, Atomic Offer Lease, Streaming Surge | **Live** |
+| 14 | **[Design a Distributed Task Scheduler](/interviews/14-distributed-task-scheduler)** | Hard | Time-Bucket + Sub-Shard Partitioning, Timing Wheels, Leases & Fencing Tokens, Multi-Tenant Fairness | **Live** |
+| 15 | **[Design a Real-Time Ad Click Aggregator](/interviews/15-ad-click-aggregator)** | Hard | Kafka + Flink Event-Time Watermarks, Allowed Lateness, Salted Hot-Ad Aggregation, ClickHouse, Billing Recon | **Live** |

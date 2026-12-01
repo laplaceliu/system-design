@@ -4,6 +4,7 @@ import Dialogue from './components/Dialogue.vue'
 import CoachNote from './components/CoachNote.vue'
 import Whiteboard from './components/Whiteboard.vue'
 import PracticeBar from './components/PracticeBar.vue'
+import TopicFilter from './components/TopicFilter.vue'
 import './style.css'
 
 export default {
@@ -13,5 +14,6 @@ export default {
     app.component('CoachNote', CoachNote)
     app.component('Whiteboard', Whiteboard)
     app.component('PracticeBar', PracticeBar)
+    app.component('TopicFilter', TopicFilter)
   },
 } satisfies Theme
