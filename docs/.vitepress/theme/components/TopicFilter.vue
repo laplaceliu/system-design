@@ -6,7 +6,7 @@ interface InterviewItem {
   id: string
   title: string
   slug: string
-  tier: 'Tier 1' | 'Tier 2' | 'Tier 3'
+  tier: 'Tier 1' | 'Tier 2' | 'Tier 3' | 'Tier 4'
   tierLabel: string
   difficulty: 'Easy-Medium' | 'Medium' | 'Medium-Hard' | 'Hard'
   summary: string
@@ -180,12 +180,79 @@ const interviews: InterviewItem[] = [
     domains: ['Async & Streaming', 'Storage & Sharding', 'Distributed Core & Consistency'],
     topics: ['Kafka + Flink', 'Event Time & Watermarks', 'Salted Pre-Aggregation', 'ClickHouse OLAP', 'Billing Recon'],
   },
+  {
+    id: '16',
+    title: 'Design an LLM Chat Platform (ChatGPT / Claude)',
+    slug: '/interviews/16-llm-chat-assistant',
+    tier: 'Tier 4',
+    tierLabel: 'Tier 4: AI & LLM Systems',
+    difficulty: 'Hard',
+    summary: 'SSE token streaming, Prefill/Decode disaggregation, PagedAttention & continuous batching, prefix-aware routing, and preemptible GPUs.',
+    domains: ['AI & LLM Systems', 'Real-Time & Networking', 'Caching & Read Scaling'],
+    topics: ['Prefill vs. Decode', 'PagedAttention', 'Prefix Caching', 'SSE Streaming', 'TTFT / TPOT'],
+  },
+  {
+    id: '17',
+    title: 'Design an Enterprise RAG Knowledge Base (Glean)',
+    slug: '/interviews/17-enterprise-rag-search',
+    tier: 'Tier 4',
+    tierLabel: 'Tier 4: AI & LLM Systems',
+    difficulty: 'Medium-Hard',
+    summary: 'Structure-aware small-to-big chunking, BM25 + HNSW hybrid search + RRF, Cross-Encoder reranking, and zero-leakage document ACLs.',
+    domains: ['AI & LLM Systems', 'Search & Geospatial', 'Storage & Sharding'],
+    topics: ['Hybrid RAG (BM25+HNSW)', 'Cross-Encoder Rerank', 'Pre-Filtered ACLs', 'Small-to-Big Chunks', 'Citations'],
+  },
+  {
+    id: '18',
+    title: 'Design a Multi-Tenant LLM API Gateway & Router',
+    slug: '/interviews/18-llm-api-gateway',
+    tier: 'Tier 4',
+    tierLabel: 'Tier 4: AI & LLM Systems',
+    difficulty: 'Medium-Hard',
+    summary: 'Token-aware TPM Pre-Reserve & Reconcile, transparent pre-first-token failover, complexity cascading, semantic cache, and reversible PII masking.',
+    domains: ['AI & LLM Systems', 'Real-Time & Networking', 'Caching & Read Scaling'],
+    topics: ['TPM Rate Limiting', 'Multi-Provider Failover', 'Semantic Cache', 'Reversible PII Mask', 'Smart Routing'],
+  },
+  {
+    id: '19',
+    title: 'Design an Autonomous AI Coding Agent Platform',
+    slug: '/interviews/19-ai-coding-agent',
+    tier: 'Tier 4',
+    tierLabel: 'Tier 4: AI & LLM Systems',
+    difficulty: 'Hard',
+    summary: 'Durable event-sourced agent loops, sub-5s Firecracker MicroVMs with CoW repo snapshots, epoch compaction, VM hibernation, and budget caps.',
+    domains: ['AI & LLM Systems', 'Distributed Core & Consistency', 'Async & Streaming'],
+    topics: ['Firecracker MicroVMs', 'CoW Repo Snapshots', 'Durable Agent Loop', 'Epoch Compaction', 'HITL Hibernation'],
+  },
+  {
+    id: '20',
+    title: 'Design a GenAI Image & Video Platform (Midjourney)',
+    slug: '/interviews/20-ai-image-video-generation',
+    tier: 'Tier 4',
+    tierLabel: 'Tier 4: AI & LLM Systems',
+    difficulty: 'Medium-Hard',
+    summary: 'Async GPU orchestration, WFQ fairness, LoRA-aware routing, Spot GPU latent checkpointing, 2ms TAESD previews, and C2PA watermarking.',
+    domains: ['AI & LLM Systems', 'Async & Streaming', 'Caching & Read Scaling'],
+    topics: ['Diffusion GPU Pools', 'LoRA Caching', 'Spot Preemption Checkpoints', 'TAESD Previews', 'NSFW & C2PA'],
+  },
+  {
+    id: '21',
+    title: 'Design an LLM Evaluation & Observability Platform',
+    slug: '/interviews/21-llm-evaluation-observability',
+    tier: 'Tier 4',
+    tierLabel: 'Tier 4: AI & LLM Systems',
+    difficulty: 'Medium-Hard',
+    summary: 'ClickHouse metadata + micro-batched S3 byte-range blobs, calibrated LLM-as-a-Judge in CI, stratified online drift alerts, and data flywheel.',
+    domains: ['AI & LLM Systems', 'Async & Streaming', 'Storage & Sharding'],
+    topics: ['LLM Tracing (ClickHouse+S3)', 'LLM-as-a-Judge', 'Shadow Eval', 'Drift Detection', 'CI Regression Gates'],
+  },
 ]
 
-const tiers = ['All', 'Tier 1', 'Tier 2', 'Tier 3'] as const
+const tiers = ['All', 'Tier 1', 'Tier 2', 'Tier 3', 'Tier 4'] as const
 const difficulties = ['All', 'Easy-Medium', 'Medium', 'Medium-Hard', 'Hard'] as const
 const domains = [
   'All',
+  'AI & LLM Systems',
   'Caching & Read Scaling',
   'Distributed Core & Consistency',
   'Async & Streaming',
@@ -252,7 +319,7 @@ function resetFilters() {
           <input
             v-model="searchQuery"
             type="search"
-            placeholder="e.g. Kafka, Redis, H3, Lua, Ledger..."
+            placeholder="e.g. RAG, vLLM, Firecracker, Kafka, H3..."
           />
         </label>
       </div>

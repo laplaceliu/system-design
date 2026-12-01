@@ -1,6 +1,6 @@
 # Mock Interview Curriculum & Topic Explorer
 
-All **15 realistic English system design mock interviews** are live across three progressive tiers—each featuring a full 45-minute 1-on-1 dialogue, iterative Mermaid whiteboards (`v1 → v3`), collapsible Coach's Notes, Self-Practice Mode, and a structured post-interview **Summary**.
+All **21 realistic English system design mock interviews** are live across four progressive tiers—covering classic distributed systems through modern **AI & LLM infrastructure**. Each interview includes a full 45-minute 1-on-1 dialogue, iterative Mermaid whiteboards (`v1 → v3`), collapsible Coach's Notes, Self-Practice Mode, and a structured post-interview **Summary**.
 
 ## Interactive Topic Explorer
 
@@ -41,3 +41,14 @@ Filter by **Tier**, **Difficulty**, **Knowledge Domain**, or **Keyword** to targ
 | 13 | **[Design a Ride-Sharing Service (Uber)](/interviews/13-ride-sharing)** | Hard | Uber H3 Index, 500K GPS Ingestion, Road-Graph ETA, Atomic Offer Lease, Streaming Surge | **Live** |
 | 14 | **[Design a Distributed Task Scheduler](/interviews/14-distributed-task-scheduler)** | Hard | Time-Bucket + Sub-Shard Partitioning, Timing Wheels, Leases & Fencing Tokens, Multi-Tenant Fairness | **Live** |
 | 15 | **[Design a Real-Time Ad Click Aggregator](/interviews/15-ad-click-aggregator)** | Hard | Kafka + Flink Event-Time Watermarks, Allowed Lateness, Salted Hot-Ad Aggregation, ClickHouse, Billing Recon | **Live** |
+
+### Tier 4: AI & LLM Systems
+
+| # | Mock Interview | Difficulty | Core Knowledge Areas | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| 16 | **[Design an LLM Chat Platform (ChatGPT / Claude)](/interviews/16-llm-chat-assistant)** | Hard | SSE Token Streaming, Prefill/Decode Disaggregation, PagedAttention, Continuous Batching, Prefix Caching, TTFT/TPOT | **Live** |
+| 17 | **[Design an Enterprise RAG Knowledge Base (Glean)](/interviews/17-enterprise-rag-search)** | Medium–Hard | Structure-Aware Chunking, BM25 + HNSW Hybrid Search + RRF, Cross-Encoder Reranking, Zero-Leakage ACLs, Citations | **Live** |
+| 18 | **[Design a Multi-Tenant LLM API Gateway & Router](/interviews/18-llm-api-gateway)** | Medium–Hard | Token-Aware TPM Pre-Reserve & Reconcile, Pre-Token Failover, Semantic Cache, Reversible PII Masking, Smart Routing | **Live** |
+| 19 | **[Design an Autonomous AI Coding Agent Platform](/interviews/19-ai-coding-agent)** | Hard | Durable Event-Sourced Loop, Sub-5s Firecracker MicroVMs, CoW Repo Snapshots, Epoch Compaction, HITL Hibernation | **Live** |
+| 20 | **[Design a GenAI Image & Video Platform (Midjourney)](/interviews/20-ai-image-video-generation)** | Medium–Hard | Async GPU Queuing, WFQ Fairness, LoRA-Aware Routing, Spot Latent Checkpointing, 2ms TAESD Previews, NSFW & C2PA | **Live** |
+| 21 | **[Design an LLM Evaluation & Observability Platform](/interviews/21-llm-evaluation-observability)** | Medium–Hard | ClickHouse + Micro-Batched S3 Byte-Range Traces, Calibrated LLM-as-a-Judge, Shadow Eval, Drift Alerts, CI Gates | **Live** |

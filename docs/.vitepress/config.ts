@@ -3,7 +3,7 @@ import { withMermaid } from 'vitepress-plugin-mermaid'
 export default withMermaid({
   title: 'System Design Dialogues',
   description:
-    'Realistic English system design mock interviews with iterative whiteboards and structured summaries.',
+    'Realistic English system design mock interviews—covering classic distributed systems and modern AI/LLM architectures—with iterative whiteboards and structured summaries.',
   base: '/system-design/',
   lang: 'en-US',
   lastUpdated: true,
@@ -71,6 +71,18 @@ export default withMermaid({
               { text: '15. Real-Time Ad Click Aggregator', link: '/interviews/15-ad-click-aggregator' },
             ],
           },
+          {
+            text: 'Tier 4: AI & LLM Systems',
+            collapsed: false,
+            items: [
+              { text: '16. LLM Chat Platform (ChatGPT)', link: '/interviews/16-llm-chat-assistant' },
+              { text: '17. Enterprise RAG Search (Glean)', link: '/interviews/17-enterprise-rag-search' },
+              { text: '18. LLM API Gateway & Router', link: '/interviews/18-llm-api-gateway' },
+              { text: '19. Autonomous AI Coding Agent', link: '/interviews/19-ai-coding-agent' },
+              { text: '20. GenAI Image & Video (Midjourney)', link: '/interviews/20-ai-image-video-generation' },
+              { text: '21. LLM Eval & Observability', link: '/interviews/21-llm-evaluation-observability' },
+            ],
+          },
         ],
       },
       {
@@ -85,6 +97,10 @@ export default withMermaid({
           { text: 'Message Queues & Async', link: '/building-blocks/message-queues' },
           { text: 'Rate Limiting Algorithms', link: '/building-blocks/rate-limiting-algorithms' },
           { text: 'Geospatial Indexing', link: '/building-blocks/geospatial-indexing' },
+          { text: 'LLM Inference & GPU Serving', link: '/building-blocks/llm-inference-serving' },
+          { text: 'Vector Search & Hybrid RAG', link: '/building-blocks/vector-search-hybrid-rag' },
+          { text: 'AI Gateways & Guardrails', link: '/building-blocks/semantic-caching-guardrails' },
+          { text: 'Agent Sandboxing & Memory', link: '/building-blocks/agent-sandboxing-memory' },
         ],
       },
     ],
