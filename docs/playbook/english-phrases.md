@@ -37,3 +37,13 @@ Knowing the architecture is only half the battle—expressing your reasoning con
 
 - *"With a few minutes left, let me briefly touch on how I'd operate this in production—specifically metrics, alerts, and failure modes."*
 - *"If we had another 15 minutes, the next bottlenecks I'd explore are multi-region active-active failover and abuse prevention."*
+
+## 7. AI & LLM System Design Phrases
+
+- *"LLM serving has two completely different hardware bottlenecks: prefill is compute-bound and drives TTFT, whereas decode is memory-bandwidth-bound and drives per-token streaming speed."*
+- *"In enterprise RAG, document-level ACLs are a hard security invariant—we should enforce pre-filtering during vector retrieval rather than post-filtering after Top-K."*
+- *"Because output tokens aren't known upfront, we rate-limit by reserving an estimated token budget before the request and reconciling the exact delta once the stream completes."*
+- *"Rather than routing every prompt to our largest frontier model, we can cascade through a fast lightweight classifier or smaller model and escalate only complex queries."*
+- *"Autonomous agents execute untrusted code in loops, so every tool invocation needs ephemeral MicroVM sandboxing, durable step checkpointing, and hard token/step budget caps."*
+- *"Before shipping a prompt or model change to 100% of users, we gate it in CI against a golden evaluation dataset and an LLM-as-a-Judge rubric calibrated against human labels."*
+

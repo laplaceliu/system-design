@@ -45,3 +45,18 @@ Use rough, memorable powers of 10 in interviews. Precision is rarely rewarded; *
 | Redis (in-memory KV) | **50K – 100K ops/sec** per core/shard |
 | Kafka broker | **100K+ msgs/sec**, hundreds of MB/s sequential I/O |
 | Single HDD / NVMe SSD | ~200 MB/s / 2–5 GB/s sequential |
+
+## AI & LLM Back-of-the-Envelope Numbers
+
+AI interviews add **tokens, GPU VRAM, memory bandwidth, and vector index RAM** to your estimation toolkit:
+
+| Quantity / Component | Interview Rule of Thumb |
+| :--- | :--- |
+| **1 token (English text)** | **~0.75 words** or **~4 characters** (1,000 tokens ≈ 750 words) |
+| **Model weights VRAM** | **2 bytes/param (FP16/BF16)** or **1 byte/param (FP8/INT8)** — e.g., 70B FP16 ≈ **140 GB**, FP8 ≈ **70 GB** |
+| **KV Cache VRAM (70B GQA FP16)** | **~320 KB per token** (a 4K-token prompt ≈ **1.3 GB** of KV cache; 32K ≈ **10 GB**) |
+| **NVIDIA H100 (80 GB) GPU** | **80 GB HBM3 VRAM**, **~3.35 TB/s** memory bandwidth, ~2,000–4,000 aggregate output tokens/sec (batched) |
+| **Embedding vector size (1,536-dim)** | **6 KB (FP32)**, **3 KB (FP16)**, or **~1.5 KB (INT8)** — 100M FP16 chunks ≈ **300 GB** raw (+ ~1.5x HNSW graph ≈ **450–500 GB RAM**) |
+| **LLM Streaming Latency SLOs** | **TTFT (Time-to-First-Token)**: 200–800 ms; **TPOT (Time-Per-Output-Token)**: 15–50 ms (~20–65 tok/s, faster than human reading speed) |
+| **Vector ANN + Rerank Latency** | HNSW search: **5–20 ms**; Cross-Encoder reranking top-50 chunks: **30–80 ms** |
+
