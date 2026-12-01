@@ -1,0 +1,382 @@
+:root {
+  --vp-c-brand-1: #0f766e;
+  --vp-c-brand-2: #115e59;
+  --vp-c-brand-3: #134e4a;
+  --vp-c-brand-soft: rgba(15, 118, 110, 0.12);
+
+  --sd-interviewer-bg: #f8fafc;
+  --sd-interviewer-border: #cbd5e1;
+  --sd-interviewer-accent: #475569;
+
+  --sd-candidate-bg: #f0fdfa;
+  --sd-candidate-border: #99f6e4;
+  --sd-candidate-accent: #0f766e;
+
+  --sd-coach-bg: #fffbeb;
+  --sd-coach-border: #fde68a;
+  --sd-coach-accent: #b45309;
+
+  --sd-board-bg: #ffffff;
+  --sd-board-dot: #e2e8f0;
+}
+
+.dark {
+  --vp-c-brand-1: #2dd4bf;
+  --vp-c-brand-2: #14b8a6;
+  --vp-c-brand-3: #0d9488;
+  --vp-c-brand-soft: rgba(45, 212, 191, 0.14);
+
+  --sd-interviewer-bg: rgba(30, 41, 59, 0.55);
+  --sd-interviewer-border: #334155;
+  --sd-interviewer-accent: #94a3b8;
+
+  --sd-candidate-bg: rgba(15, 118, 110, 0.12);
+  --sd-candidate-border: rgba(45, 212, 191, 0.32);
+  --sd-candidate-accent: #2dd4bf;
+
+  --sd-coach-bg: rgba(180, 83, 9, 0.14);
+  --sd-coach-border: rgba(251, 191, 36, 0.32);
+  --sd-coach-accent: #fbbf24;
+
+  --sd-board-bg: #161b22;
+  --sd-board-dot: #263040;
+}
+
+/* Metadata & Practice Bar */
+.sd-meta-card {
+  margin: 1.25rem 0 1.75rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+}
+
+.sd-meta-card__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sd-meta-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.sd-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text-2);
+}
+
+.sd-pill--difficulty {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+}
+
+.sd-practice-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.sd-practice-btn:hover {
+  border-color: var(--vp-c-brand-1);
+}
+
+.sd-practice-btn.is-active {
+  background: var(--vp-c-brand-1);
+  border-color: var(--vp-c-brand-1);
+  color: #ffffff;
+}
+
+.dark .sd-practice-btn.is-active {
+  color: #042f2e;
+}
+
+.sd-practice-btn__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--vp-c-text-3);
+}
+
+.sd-practice-btn.is-active .sd-practice-btn__dot {
+  background: currentColor;
+}
+
+.sd-meta-card__topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.8rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--vp-c-divider);
+}
+
+.sd-topic-tag {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-2);
+  border: 1px solid var(--vp-c-divider);
+}
+
+/* Dialogue Cards */
+.sd-dialogue {
+  margin: 1.15rem 0;
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  border-left-width: 4px;
+}
+
+.sd-dialogue--interviewer {
+  background: var(--sd-interviewer-bg);
+  border-color: var(--sd-interviewer-border);
+  border-left-color: var(--sd-interviewer-accent);
+}
+
+.sd-dialogue--candidate {
+  background: var(--sd-candidate-bg);
+  border-color: var(--sd-candidate-border);
+  border-left-color: var(--sd-candidate-accent);
+}
+
+.sd-dialogue__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.sd-dialogue__identity {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.sd-dialogue__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+.sd-dialogue--interviewer .sd-dialogue__avatar {
+  background: var(--sd-interviewer-accent);
+}
+
+.sd-dialogue--candidate .sd-dialogue__avatar {
+  background: var(--sd-candidate-accent);
+}
+
+.dark .sd-dialogue--candidate .sd-dialogue__avatar,
+.dark .sd-dialogue--interviewer .sd-dialogue__avatar {
+  color: #0f172a;
+}
+
+.sd-dialogue__name {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--vp-c-text-1);
+}
+
+.sd-dialogue__time {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.74rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text-2);
+}
+
+.sd-dialogue__peek-btn {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--sd-candidate-border);
+  background: var(--vp-c-bg);
+  color: var(--sd-candidate-accent);
+  cursor: pointer;
+}
+
+.sd-dialogue__body > :first-child {
+  margin-top: 0;
+}
+
+.sd-dialogue__body > :last-child {
+  margin-bottom: 0;
+}
+
+.sd-dialogue__masked {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  border: 1px dashed var(--sd-candidate-accent);
+  background: var(--vp-c-bg);
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.sd-dialogue__masked:hover {
+  opacity: 0.88;
+}
+
+.sd-dialogue__masked-icon {
+  font-size: 1.25rem;
+}
+
+.sd-dialogue__masked-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--sd-candidate-accent);
+}
+
+.sd-dialogue__masked-sub {
+  font-size: 0.82rem;
+  color: var(--vp-c-text-2);
+}
+
+/* Coach's Note */
+.sd-coach {
+  margin: 1rem 0 1.25rem;
+  border-radius: 10px;
+  border: 1px solid var(--sd-coach-border);
+  background: var(--sd-coach-bg);
+  overflow: hidden;
+}
+
+.sd-coach__toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  color: var(--vp-c-text-1);
+}
+
+.sd-coach__badge {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 0.15rem 0.45rem;
+  border-radius: 5px;
+  background: var(--sd-coach-accent);
+  color: #ffffff;
+}
+
+.dark .sd-coach__badge {
+  color: #1c1917;
+}
+
+.sd-coach__title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  flex: 1;
+}
+
+.sd-coach__chevron {
+  font-family: var(--vp-font-family-mono);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--sd-coach-accent);
+}
+
+.sd-coach__body {
+  padding: 0 1rem 0.9rem;
+  font-size: 0.92rem;
+  border-top: 1px dashed var(--sd-coach-border);
+}
+
+.sd-coach__body > :first-child {
+  margin-top: 0.75rem;
+}
+
+.sd-coach__body > :last-child {
+  margin-bottom: 0;
+}
+
+/* Whiteboard Snapshot */
+.sd-whiteboard {
+  margin: 1.5rem 0;
+  border-radius: 12px;
+  border: 1px solid var(--vp-c-divider);
+  overflow: hidden;
+  background: var(--sd-board-bg);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+.sd-whiteboard__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 1rem;
+  background: var(--vp-c-bg-soft);
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.sd-whiteboard__version {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  background: var(--vp-c-brand-soft);
+  color: var(--vp-c-brand-1);
+}
+
+.sd-whiteboard__title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+
+.sd-whiteboard__canvas {
+  padding: 1.25rem 1rem;
+  background-image: radial-gradient(var(--sd-board-dot) 1px, transparent 1px);
+  background-size: 16px 16px;
+  overflow-x: auto;
+}
+
+.sd-whiteboard__caption {
+  padding: 0.65rem 1rem;
+  font-size: 0.83rem;
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg-soft);
+  border-top: 1px solid var(--vp-c-divider);
+}
